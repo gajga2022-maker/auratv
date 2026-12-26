@@ -1,0 +1,11 @@
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+-keepclassmembers class **$$serializer { *; }
+-keepclassmembers class tv.aura.data.xtream.** { *** Companion; }
+-keep,includedescriptorclasses class tv.aura.data.xtream.**$$serializer { *; }
+-keep class tv.aura.data.xtream.** { *; }
+-dontwarn okhttp3.internal.platform.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+-keep class androidx.media3.** { *; }
+-dontwarn androidx.media3.**

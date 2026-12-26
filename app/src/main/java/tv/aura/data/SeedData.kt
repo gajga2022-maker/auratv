@@ -1,0 +1,95 @@
+package tv.aura.data
+
+import tv.aura.domain.Channel
+
+object SeedData {
+    // Public Apple test HLS stream; replace with real playlist URLs.
+    private const val TEST =
+        "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8"
+
+    private fun c(
+        num: Int, name: String, picon: String, a: Long, b: Long, bouquet: String,
+        res: String, fps: Int, codec: String, bitrate: String, fav: Boolean,
+        prog: String, time: String, pct: Int, desc: String, vararg next: Pair<String, String>,
+    ) = Channel(
+        num, name, picon, 0xFF000000 or a, 0xFF000000 or b, bouquet, res, fps, codec,
+        bitrate, fav, prog, time, pct, desc, next.toList(), TEST,
+    )
+
+    val bouquets = listOf("All", "Sports", "Movies", "News", "Docs", "Entertainment")
+
+    val channels: List<Channel> = listOf(
+        c(101, "Sky Sports UHD", "SKY", 0x0047AB, 0xE11D48, "Sports", "4K HDR", 50, "HEVC", "18.4 Mbps", true,
+            "Premier League Live", "20:00-22:30", 64,
+            "Live coverage with studio build-up, tactical analysis, and post-match interviews.",
+            "22:30" to "Match Reaction", "23:15" to "Highlights Show"),
+        c(102, "TNT Sports 1 HD", "TNT", 0x6D28D9, 0xEC4899, "Sports", "FHD", 50, "H.264", "9.2 Mbps", false,
+            "UEFA Champions Night", "19:45-22:00", 48,
+            "European football coverage featuring live commentary and pitchside reports.",
+            "22:00" to "Goals Show", "23:00" to "Euro Review"),
+        c(103, "Eurosport 1 HD", "EUR1", 0x0284C7, 0x1D4ED8, "Sports", "FHD", 50, "H.264", "8.8 Mbps", false,
+            "Tour Cycling Classics", "19:00-21:30", 76,
+            "Stage highlights and live mountain finish coverage from across Europe.",
+            "21:30" to "Snooker Masters", "23:00" to "Sports News"),
+        c(104, "Sky Sports F1 UHD", "F1", 0xDC2626, 0x991B1B, "Sports", "4K HDR", 50, "HEVC", "19.1 Mbps", true,
+            "Grand Prix Qualifying", "20:00-21:30", 52,
+            "Onboard cameras, live telemetry analysis, and pit lane reporting.",
+            "21:30" to "Ted's Notebook", "22:15" to "Classic Races"),
+        c(105, "beIN Sports 1 HD", "beIN", 0x5B21B6, 0x4C1D95, "Sports", "FHD", 50, "H.264", "9.5 Mbps", false,
+            "La Liga Live", "19:30-21:45", 68,
+            "Top-flight Spanish football live with expert punditry.",
+            "21:45" to "Post-Match Desk", "22:30" to "World Football"),
+        c(201, "Sky Cinema Premiere", "PREM", 0xD97706, 0xB91C1C, "Movies", "4K", 24, "HEVC", "14.8 Mbps", true,
+            "Interstellar Odyssey", "19:30-22:15", 72,
+            "A team of explorers travels through a wormhole to secure humanity's future.",
+            "22:15" to "Midnight Thriller", "00:10" to "Director's Cut"),
+        c(202, "HBO Max HD", "HBO", 0x1E1B4B, 0x6366F1, "Movies", "FHD", 24, "HEVC", "11.2 Mbps", true,
+            "Dune: Part Two", "20:00-22:45", 41,
+            "Paul Atreides unites with the Fremen across the vast sands of Arrakis.",
+            "22:45" to "Late Night Drama", "00:30" to "Behind the Lens"),
+        c(203, "Film4 HD", "F4", 0x0F172A, 0xDC2626, "Movies", "FHD", 25, "H.264", "7.6 Mbps", false,
+            "Heat (1995)", "20:00-22:50", 31,
+            "A master thief and a dedicated detective cross paths across Los Angeles.",
+            "22:50" to "Film Noir Special", "01:00" to "Late Classics"),
+        c(204, "TCM Movies", "TCM", 0x92400E, 0xD97706, "Movies", "HD", 25, "H.264", "5.4 Mbps", false,
+            "The Good, The Bad", "19:15-22:15", 80,
+            "Three gunslingers race to find a buried fortune in the desert.",
+            "22:15" to "Western Legends", "00:00" to "Silver Screen"),
+        c(301, "BBC News HD", "BBC", 0xB91C1C, 0x7F1D1D, "News", "FHD", 50, "H.264", "6.4 Mbps", false,
+            "World News Tonight", "20:00-21:00", 82,
+            "Breaking UK and international news, live reports, and business updates.",
+            "21:00" to "Ten O'Clock Brief", "22:00" to "Global Focus"),
+        c(302, "Sky News HD", "NEWS", 0x0369A1, 0xDC2626, "News", "FHD", 50, "H.264", "6.1 Mbps", false,
+            "Press Preview", "20:30-21:30", 25,
+            "A look at tomorrow's front pages with leading journalists.",
+            "21:30" to "News at Nine", "22:30" to "Sports Desk"),
+        c(303, "CNN International", "CNN", 0xCC0000, 0x450A0A, "News", "HD", 30, "H.264", "5.2 Mbps", false,
+            "Global Brief", "20:00-21:00", 58,
+            "Round-the-clock global headlines, politics, and live market updates.",
+            "21:00" to "The World Now", "22:00" to "Quest Means Biz"),
+        c(401, "Nat Geo Wild UHD", "NAT", 0xEAB308, 0xA16207, "Docs", "4K", 50, "HEVC", "15.2 Mbps", true,
+            "Frozen Planet II", "19:50-20:50", 55,
+            "Exploring wildlife surviving at the edge of Earth's coldest frontiers.",
+            "20:50" to "Ocean Giants", "21:50" to "Alpine Wolves"),
+        c(402, "Discovery HD", "DISC", 0x0284C7, 0x0C4A6E, "Docs", "FHD", 50, "H.264", "8.0 Mbps", false,
+            "How It's Made", "20:00-21:00", 40,
+            "Behind-the-scenes engineering of everyday precision instruments.",
+            "21:00" to "Mega Structures", "22:00" to "Space Tech"),
+        c(403, "History Channel HD", "HIST", 0xB45309, 0x451A03, "Docs", "FHD", 25, "H.264", "7.2 Mbps", false,
+            "Ancient Empires", "20:00-21:00", 66,
+            "Archaeologists uncover lost cities and trade routes of the Mediterranean.",
+            "21:00" to "Lost Treasures", "22:00" to "Modern Marvels"),
+        c(501, "BBC One HD", "BBC1", 0xE11D48, 0x881337, "Entertainment", "FHD", 50, "H.264", "8.9 Mbps", true,
+            "Saturday Night Live", "19:45-21:15", 50,
+            "Live entertainment, music guests, and studio comedy from London.",
+            "21:15" to "Drama Special", "22:15" to "BBC News"),
+        c(502, "ITV1 HD", "ITV1", 0x0D9488, 0x0F766E, "Entertainment", "FHD", 50, "H.264", "8.3 Mbps", false,
+            "Prime Time Quiz", "20:00-21:00", 44,
+            "Contestants race the clock in a high-stakes studio showdown.",
+            "21:00" to "The Jonathan Show", "22:00" to "News at Ten"),
+        c(503, "Sky Atlantic HD", "ATLA", 0x4338CA, 0x0EA5E9, "Entertainment", "FHD", 25, "HEVC", "10.1 Mbps", false,
+            "The Last Frontier", "20:00-21:00", 70,
+            "Critically acclaimed drama following a remote northern outpost.",
+            "21:00" to "Midnight Syndicate", "22:00" to "Inside the Show"),
+    )
+}
